@@ -6,6 +6,17 @@
 
 **双击即用，不用装 Python、不用装任何东西。** 整个文件夹拷到任何一台 Windows 电脑上就能跑。音频全程只在你本机处理，不上传任何服务器。
 
+## ⬇️ 直接下载（推荐）
+
+不想碰 git 的，直接拿走整包：
+
+**[stems-web-gpu.zip（91.5MB）](https://github.com/stems-lab/stem_gpu_for_bands-/releases/download/v1.0/stems-web-gpu.zip)**
+
+下载 → 解压 → 双击 `stems-web.exe`，完事。全部 Releases 见 [Releases 页面](https://github.com/stems-lab/stem_gpu_for_bands-/releases)。
+
+> 本仓库只放源码（`server.py` + 前端 + 说明，约 2.6MB）。推理器、模型权重和 exe 体积大，统一走 Releases 分发，不进 git 历史。
+
+
 ---
 
 ## 给乐手：完全免费，不订阅、不按首收费
