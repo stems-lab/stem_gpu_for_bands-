@@ -1,0 +1,26 @@
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+build_log.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime / user data (regenerated on each run)
+_work/
+导出/
+
+# Local test helpers
+_test_api.py
+licenses/_list.txt
+
+# Office/WPS lock files (~$README.md etc.)
+~$*
+*.tmp
+
+# --- 方案A：只发源码，大二进制走 Releases ---
+bin/
+models/
+stems-web.exe

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人声伴奏分离 · 浏览器版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="titles">
+      <h1>人声 / 伴奏 分离</h1>
+      <p class="sub">声道均衡 → 整段一次推理（htdemucs 6 轨）→ 逐轨按钮控制混音</p>
+    </div>
+    <div class="statusbar">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">初始化</span>
+      <span id="metaInfo" class="meta"></span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="cardhead"><span>音频源</span><span class="hint">mp3 / m4a / flac / wav / ogg</span></div>
+    <div id="drop" class="drop">
+      <div class="dropIcon">↓</div>
+      <div class="dropText">把歌拖进来，或 <label class="pick">选择文件<input type="file" id="file" accept="audio/*"></label></div>
+      <div id="srcInfo" class="srcinfo">尚未载入</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><span>时间轴（对齐原曲）</span><span class="hint" id="tlHint">点波形任意位置跳转，七条轨共用这条时间轴</span></div>
+    <canvas id="tl" height="90"></canvas>
+  </section>
+
+  <div class="grid two">
+
+    <section class="card">
+      <div class="cardhead"><span>① 声道均衡</span><span class="hint">M/S 分解，整段预处理</span></div>
+      <div class="slider">
+        <div class="slabel"><span>中置（人声 / 中央）</span><span id="midVal" class="val">1.00</span></div>
+        <input type="range" id="midGain" min="0" max="1.5" step="0.01" value="1">
+      </div>
+      <div class="slider">
+        <div class="slabel"><span>两侧（伴奏声场）</span><span id="sideVal" class="val">1.00</span></div>
+        <input type="range" id="sideGain" min="0" max="1.5" step="0.01" value="1">
+      </div>
+      <div class="hintline">M=(L+R)/2、S=(L−R)/2，按上面的增益重建后再送推理。默认 1.0/1.0 等于原信号；推高「中置」人声更突出，拉高「两侧」声场更宽。</div>
+      <div class="divider"></div>
+      <button id="splitBtn" class="main wide" disabled>开始分离（整段一次推理）</button>
+      <div class="progressline">
+        <div class="prog"><div id="splitFill" class="progfill solid"></div></div>
+        <span id="splitInfo" class="hint">等待载入</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><span>② 播放</span><span class="hint">六轨同步，按开关混音</span></div>
+      <div class="transport">
+        <button id="playBtn" class="main" disabled>播放</button>
+        <button id="pauseBtn" class="ghost" disabled>暂停</button>
+        <button id="stopBtn" class="ghost" disabled>停止</button>
+        <span id="clock" class="clock">0:00 / 0:00</span>
+      </div>
+      <div class="slider" style="margin-top:14px">
+        <div class="slabel"><span>总音量</span><span id="masterVal" class="val">1.00</span></div>
+        <input type="range" id="masterGain" min="0" max="1.5" step="0.01" value="1">
+      </div>
+      <div class="hintline">试听是浏览器直接播媒体流；导出时按同一套开关与增益在本地服务里混音，听什么就导什么。</div>
+    </section>
+  </div>
+
+  <section class="card" id="tracksCard">
+    <div class="cardhead"><span>③ 六轨</span><span class="hint" id="tracksHint">分离完成后每轨一个开关按钮</span></div>
+    <div id="trackList" class="tracklist">
+      <div class="placeholder">还没有结果：载入音频后点「开始分离」</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><span>④ 导出</span><span class="hint" id="exportHint">按当前勾选与增益混音</span></div>
+    <div class="dlrow">
+      <a id="dlVocals" class="dl disabled" download>人声.wav</a>
+      <a id="dlInst" class="dl disabled" download>乐器.wav（勾选的乐器轨合并）</a>
+      <button id="exportBtn" class="ghost" disabled>生成导出</button>
+    </div>
+  </section>
+
+  <section class="card logcard">
+    <div class="cardhead"><span>运行日志</span><span class="hint" id="rtfInfo">—</span></div>
+    <div id="log" class="log"></div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
